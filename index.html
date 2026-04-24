@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduConnect – Educational Resource Hub</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --navy:   #0d1b3e;
+      --indigo: #1a3a8f;
+      --sky:    #3b7dd8;
+      --gold:   #f5c542;
+      --cream:  #faf8f3;
+      --white:  #ffffff;
+      --gray:   #6c757d;
+      --light:  #f0f4ff;
+      --radius: 16px;
+      --shadow: 0 8px 40px rgba(13,27,62,.10);
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+  
+    .navbar {
+      background: var(--navy);
+      padding: 0.9rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,.3);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white) !important;
+      letter-spacing: -.5px;
+    }
+    .navbar-brand span { color: var(--gold); }
+    .navbar-nav .nav-link {
+      color: rgba(255,255,255,.8) !important;
+      font-weight: 500;
+      font-size: .93rem;
+      padding: .5rem 1rem !important;
+      border-radius: 8px;
+      transition: all .2s;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active { color: var(--white) !important; background: rgba(255,255,255,.1); }
+    .navbar-toggler { border-color: rgba(255,255,255,.3); }
+    .navbar-toggler-icon { filter: invert(1); }
+    .btn-nav {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      border-radius: 50px;
+      padding: .45rem 1.3rem;
+      font-size: .88rem;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,197,66,.4); }
+
+   
+    #home {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 60%, #2563c7 100%);
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(59,125,216,.35) 0%, transparent 70%);
+      top: -150px; right: -100px;
+      border-radius: 50%;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,197,66,.15) 0%, transparent 70%);
+      bottom: -50px; left: 10%;
+      border-radius: 50%;
+    }
+    #introduction {
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,197,66,.2);
+      color: var(--gold);
+      border: 1px solid rgba(245,197,66,.4);
+      border-radius: 50px;
+      padding: .35rem 1rem;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      color: rgba(255,255,255,.75);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+    }
+    .btn-primary-hero {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      padding: .85rem 2.2rem;
+      font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary-hero:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(245,197,66,.45); color: var(--navy); }
+    .btn-outline-hero {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.4);
+      border-radius: 50px;
+      padding: .85rem 2.2rem;
+      font-size: 1rem;
+      transition: all .2s;
+    }
+    .btn-outline-hero:hover { background: rgba(255,255,255,.1); color: var(--white); }
+
+    #featured {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 3.5rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.8rem;
+      color: var(--white);
+      flex: 1;
+      min-width: 130px;
+    }
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-card .lbl { font-size: .82rem; color: rgba(255,255,255,.7); margin-top: .25rem; }
+
+    .hero-img-wrap {
+      position: relative; z-index: 2;
+    }
+    .hero-float-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      position: absolute;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-float-card.c1 { bottom: 12%; left: -40px; animation-delay: 0s; }
+    .hero-float-card.c2 { top: 10%; right: -20px; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .hero-float-card .icon {
+      width: 42px; height: 42px;
+      background: var(--light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      color: var(--sky);
+    }
+    .hero-float-card .fc-text { font-size: .8rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .hero-float-card .fc-sub { font-size: .72rem; color: var(--gray); }
+    .hero-illustration {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      object-fit: cover;
+    }
+    .hero-illustration-placeholder {
+      width: 100%;
+      max-width: 480px;
+      height: 380px;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: rgba(255,255,255,.6);
+      font-size: 5rem;
+    }
+
+   
+    section { padding: 90px 0; }
+    .section-label {
+      display: inline-block;
+      background: var(--light);
+      color: var(--sky);
+      border-radius: 50px;
+      padding: .3rem 1rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--navy);
+      margin-bottom: .8rem;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 3rem;
+    }
+
+ 
+    #categories-section { background: var(--white); }
+    #categories { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .cat-pill {
+      background: var(--light);
+      color: var(--navy);
+      border-radius: 50px;
+      padding: .6rem 1.5rem;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .2s;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    #resources { display: flex; flex-wrap: wrap; gap: 1.8rem; justify-content: center; margin-top: 3rem; }
+    .resource-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: 310px;
+      box-shadow: 0 4px 24px rgba(13,27,62,.08);
+      transition: transform .25s, box-shadow .25s;
+      border: 1px solid rgba(0,0,0,.05);
+    }
+    .resource-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(13,27,62,.15); }
+    .resource-card .rc-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .rc-thumb.bg1 { background: linear-gradient(135deg,#e0f0ff,#b8d9f8); }
+    .rc-thumb.bg2 { background: linear-gradient(135deg,#fff0d4,#ffe0a0); }
+    .rc-thumb.bg3 { background: linear-gradient(135deg,#d4f5e0,#a0eabd); }
+    .rc-thumb.bg4 { background: linear-gradient(135deg,#f5d4f5,#e8a0e8); }
+    .rc-thumb.bg5 { background: linear-gradient(135deg,#ffd4d4,#ffaaaa); }
+    .rc-thumb.bg6 { background: linear-gradient(135deg,#d4eaff,#a0caff); }
+    .resource-card .rc-body { padding: 1.3rem 1.4rem 1.6rem; }
+    .rc-cat {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: .4rem;
+    }
+    .rc-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: .5rem; }
+    .rc-desc { font-size: .87rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.1rem; }
+    .btn-enroll {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: .5rem 1.4rem;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .btn-enroll:hover { background: var(--sky); color: var(--white); }
+
+
+    #about { background: var(--light); }
+    #mission {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+    .mission-icon {
+      width: 64px; height: 64px;
+      background: var(--navy);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.4rem;
+    }
+    .value-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .value-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: var(--light);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--sky);
+    }
+    .value-text h6 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: .25rem; color: var(--navy); }
+    .value-text p { font-size: .87rem; color: var(--gray); margin: 0; }
+
+    #contact {
+      background: var(--navy);
+      border-radius: 24px;
+      padding: 3rem;
+      color: var(--white);
+    }
+    #contact h3 { font-family: 'Playfair Display', serif; margin-bottom: .5rem; }
+    #contact p { color: rgba(255,255,255,.7); }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-item .ci-icon {
+      width: 46px; height: 46px;
+      background: rgba(255,255,255,.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .contact-item .ci-text { font-size: .9rem; color: rgba(255,255,255,.85); }
+    .contact-item .ci-label { font-size: .75rem; color: rgba(255,255,255,.5); }
+
+ 
+    .newsletter-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .newsletter-wrap h4 { font-family: 'Playfair Display', serif; margin-bottom: .5rem; }
+    .newsletter-wrap p { color: var(--gray); font-size: .92rem; }
+    .newsletter-wrap .input-group { max-width: 420px; margin: 1.5rem auto 0; }
+    .newsletter-wrap .form-control {
+      border-radius: 50px 0 0 50px !important;
+      border: 2px solid var(--light);
+      padding: .75rem 1.3rem;
+    }
+    .newsletter-wrap .btn-sub {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 0 50px 50px 0 !important;
+      padding: .75rem 1.5rem;
+      font-weight: 700;
+      border: none;
+    }
+    .newsletter-wrap .btn-sub:hover { background: var(--sky); }
+
+    
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 2.5rem 0;
+      font-size: .88rem;
+    }
+    footer .brand { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.3rem; }
+    footer .brand span { color: var(--gold); }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--gold); }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 .3rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,.7);
+      transition: all .2s;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--navy); }
+
+    
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    
+    @media (max-width: 768px) {
+      #home { min-height: auto; padding: 5rem 0 4rem; }
+      .hero-img-wrap { margin-top: 3rem; }
+      .hero-float-card.c1 { left: 0; }
+      #featured { gap: 1rem; }
+      .stat-card { min-width: 100px; }
+      #mission, #contact, .newsletter-wrap { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!--  NAVBAR  -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#home">Edu<span>Connect</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories-section">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories-section">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#categories-section" class="btn btn-nav ms-lg-3">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!--  HOME  -->
+<section id="home">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <div id="introduction">
+          <div class="hero-badge"><i class="bi bi-stars me-1"></i> #1 Educational Platform</div>
+          <h1 class="hero-title">Connecting You to the <span>Best Educational</span> Resources</h1>
+          <p class="hero-sub">Discover, learn, and grow with our curated courses and community resources. Unlock your potential today.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#categories-section" class="btn btn-primary-hero">Get Started <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="#about" class="btn btn-outline-hero">Learn More</a>
+          </div>
+
+          <div id="featured">
+            <div class="stat-card fade-up">
+              <div class="num">10K+</div>
+              <div class="lbl">Active Learners</div>
+            </div>
+            <div class="stat-card fade-up">
+              <div class="num">500+</div>
+              <div class="lbl">Expert Courses</div>
+            </div>
+            <div class="stat-card fade-up">
+              <div class="num">98%</div>
+              <div class="lbl">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-img-wrap position-relative text-center">
+          <div class="hero-illustration-placeholder mx-auto">
+            <i class="bi bi-mortarboard-fill"></i>
+            <p style="font-size:.9rem;margin-top:1rem;">EduConnect Platform</p>
+          </div>
+          <div class="hero-float-card c1">
+            <div class="icon"><i class="bi bi-play-circle-fill"></i></div>
+            <div>
+              <div class="fc-text">New Course Live!</div>
+              <div class="fc-sub">Web Dev Bootcamp</div>
+            </div>
+          </div>
+          <div class="hero-float-card c2">
+            <div class="icon"><i class="bi bi-trophy-fill"></i></div>
+            <div>
+              <div class="fc-text">Certified Program</div>
+              <div class="fc-sub">Industry Recognized</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--  CATEGORIES -->
+<section id="categories-section">
+  <div class="container text-center">
+    <div class="section-label">Explore Topics</div>
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-sub">Find the perfect learning path tailored to your goals and interests.</p>
+
+    <div id="categories" class="fade-up">
+      <span class="cat-pill active">All Courses</span>
+      <span class="cat-pill">Data Science</span>
+      <span class="cat-pill">Web Development</span>
+      <span class="cat-pill">Digital Marketing</span>
+      <span class="cat-pill">Graphic Design</span>
+      <span class="cat-pill">Finance</span>
+      <span class="cat-pill">Artificial Intelligence</span>
+    </div>
+
+    <div id="resources">
+      <!-- Card 1 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg1">📊</div>
+        <div class="rc-body">
+          <div class="rc-cat">Data Science</div>
+          <h5 class="rc-title">Introduction to Data Science</h5>
+          <p class="rc-desc">Comprehensive overview covering data analysis, machine learning, and insightful data-driven decisions.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg2">💻</div>
+        <div class="rc-body">
+          <div class="rc-cat">Web Development</div>
+          <h5 class="rc-title">Web Development Bootcamp</h5>
+          <p class="rc-desc">From typography to web architecture, master modern frameworks and build production-ready apps.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg3">📣</div>
+        <div class="rc-body">
+          <div class="rc-cat">Marketing</div>
+          <h5 class="rc-title">Digital Marketing Essentials</h5>
+          <p class="rc-desc">Master SEO, social media strategy, content creation, and data analytics for modern brands.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg4">🎨</div>
+        <div class="rc-body">
+          <div class="rc-cat">Design</div>
+          <h5 class="rc-title">Graphic Design for Beginners</h5>
+          <p class="rc-desc">Learn design principles, color theory, typography, and create stunning visual communications.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg5">📈</div>
+        <div class="rc-body">
+          <div class="rc-cat">Finance</div>
+          <h5 class="rc-title">Financial Accounting & Analysis</h5>
+          <p class="rc-desc">Understand financial principles, investment analysis, and business performance reporting.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="resource-card fade-up">
+        <div class="rc-thumb bg6">🤖</div>
+        <div class="rc-body">
+          <div class="rc-cat">AI & Machine Learning</div>
+          <h5 class="rc-title">Introduction to Artificial Intelligence</h5>
+          <p class="rc-desc">Explore AI concepts, neural networks, machine learning models, and real-world applications.</p>
+          <button class="btn btn-enroll">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!--ABOUT-->
+<section id="about">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">About EduConnect</h2>
+      <p class="section-sub">We believe quality education should be accessible to everyone, everywhere.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div id="mission" class="fade-up">
+          <div class="mission-icon"><i class="bi bi-rocket-takeoff-fill text-white"></i></div>
+          <h3 style="font-size:1.7rem;margin-bottom:.8rem;">Our Mission</h3>
+          <p style="color:var(--gray);line-height:1.8;margin-bottom:1.5rem;">
+            EduConnect exists to democratize world-class education by connecting learners with expert instructors,
+            curated resources, and a vibrant community. We bridge the gap between ambition and achievement.
+          </p>
+          <div class="value-item">
+            <div class="value-icon"><i class="bi bi-lightbulb-fill"></i></div>
+            <div class="value-text">
+              <h6>Innovation in Learning</h6>
+              <p>We embrace cutting-edge methodologies and technology to deliver the most effective learning experiences.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="value-text">
+              <h6>Community-First Approach</h6>
+              <p>Learning is better together. Our platform fosters collaboration and peer-to-peer growth.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="bi bi-shield-check-fill"></i></div>
+            <div class="value-text">
+              <h6>Quality You Can Trust</h6>
+              <p>Every course is vetted by industry experts to ensure you receive the highest caliber of instruction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 d-flex flex-column gap-4">
+        <div id="contact" class="fade-up">
+          <h3>Get In Touch</h3>
+          <p>Have questions? Our team is ready to help you start your learning journey.</p>
+          <div class="mt-3">
+            <div class="contact-item">
+              <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <div class="ci-label">Email Us</div>
+                <div class="ci-text">hello@educonnect.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <div class="ci-label">Call Us</div>
+                <div class="ci-text">+1 (800) EDU-CONNECT</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <div class="ci-label">Our Office</div>
+                <div class="ci-text">123 Learning Lane, San Francisco, CA 94102</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="bi bi-clock-fill"></i></div>
+              <div>
+                <div class="ci-label">Support Hours</div>
+                <div class="ci-text">Mon – Fri, 8:00 AM – 6:00 PM PST</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="newsletter-wrap fade-up">
+          <h4>Stay in the Loop</h4>
+          <p>Get the latest courses & resources delivered to your inbox.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Enter your email…"/>
+            <button class="btn btn-sub">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-md-4">
+        <div class="brand mb-1">Edu<span>Connect</span></div>
+        <small>Empowering learners worldwide.</small>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <div class="d-flex flex-wrap justify-content-md-center gap-3">
+          <a href="#home">Home</a>
+          <a href="#categories-section">Courses</a>
+          <a href="#resources">Resources</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.1);margin:1.5rem 0 1rem"/>
+    <div class="text-center">
+      <small>© 2026 EduConnect. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+ 
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      // update active nav
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+      if (link.classList.contains('nav-link')) link.classList.add('active');
+    });
+  });
+
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) cur = s.id;
+    });
+    document.querySelectorAll('.nav-link').forEach(n => {
+      n.classList.remove('active');
+      if (n.getAttribute('href') === '#' + cur) n.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
